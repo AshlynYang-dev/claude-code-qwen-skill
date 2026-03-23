@@ -1,0 +1,5 @@
+# API credentials — never commit your key
+.config
+
+# Runtime outputs
+.runtime/
