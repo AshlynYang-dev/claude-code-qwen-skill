@@ -88,6 +88,11 @@ if [[ -z "$prompt_text" ]]; then
   exit 1
 fi
 
+if [[ ! "$max_tokens" =~ ^[1-9][0-9]*$ ]]; then
+  echo "[ERROR] --max-tokens must be a positive integer, got: '$max_tokens'" >&2
+  exit 1
+fi
+
 # --- Prepare output path ---
 
 if [[ -z "$output_path" ]]; then
@@ -124,8 +129,10 @@ json_body=$($JQ -n \
   --arg model "$model" \
   --arg prompt "$full_prompt" \
   --arg system "$system_text" \
+  --argjson max_tokens "$max_tokens" \
   '{
     "model": $model,
+    "max_tokens": $max_tokens,
     "messages": (
       if $system != "" then
         [

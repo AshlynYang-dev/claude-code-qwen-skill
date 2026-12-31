@@ -1,3 +1,8 @@
+---
+name: qwen
+description: Ask Alibaba's Qwen (通义千问) model through the DashScope API. Use when the user asks for Qwen by name, or wants a second opinion on Chinese industry data, market norms, regulations or business practices, or Chinese-language analysis or writing. Sends the prompt and any attached files to Alibaba's servers, so do not use it with confidential content unless the user agrees.
+---
+
 # Qwen — Alibaba Cloud AI Assistant
 
 Call Alibaba's Qwen (通义千问) model for Chinese business analysis, industry research, and general questions.
